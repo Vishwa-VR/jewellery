@@ -1,0 +1,2791 @@
+<<<<<<< HEAD
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishnan Jewellery Works – Traditional Gold Craftsmanship</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian: #080808;
+      --deep-black: #0F0F0F;
+      --rich-black: #141414;
+      --gold: #C9A84C;
+      --gold-light: #E2C06A;
+      --gold-dark: #9A7830;
+      --gold-shine: #F0D080;
+      --ivory: #F5F0E8;
+      --ivory-dark: #EDE6D6;
+      --white: #FFFFFF;
+      --text-muted: #888880;
+      --border-gold: rgba(201, 168, 76, 0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--obsidian); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      height: 60px;
+      background: rgba(8,8,8,0.98);
+    }
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      transition: height 0.4s ease;
+    }
+    nav.scrolled .nav-logo img {
+      height: 38px;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--obsidian); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(8,8,8,0.98);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.5rem 5%;
+      flex-direction: column;
+      gap: 1.2rem;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-gold);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─── GOLD DIVIDER ─── */
+    .gold-rule {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.5rem auto;
+      max-width: 280px;
+    }
+    .gold-rule::before, .gold-rule::after {
+      content: ''; flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .gold-rule-icon {
+      color: var(--gold); font-size: 1rem;
+      letter-spacing: 0.3em;
+    }
+
+    /* ─── SECTION TAGS ─── */
+    .eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        linear-gradient(160deg, #0A0A0A 0%, #141010 50%, #0A0A0A 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px);
+    }
+    #particles-canvas {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 120px 5% 80px;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 7px 18px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+    .hero-badge::before, .hero-badge::after {
+      content: '✦'; font-size: 0.5rem;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      margin-bottom: 0.3rem;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    .hero-title .gold-word {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.65s both;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ivory-dark);
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 1s ease 1s both;
+    }
+    .btn-primary {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-shine), var(--gold));
+      background-size: 200% 200%;
+      color: var(--obsidian);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.35); }
+    .btn-secondary {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.35s;
+    }
+    .btn-secondary:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #1a6e3a, #25a244, #1a6e3a);
+      background-size: 200%;
+      color: white;
+      border: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-weight: 700;
+      transition: all 0.4s;
+    }
+    .btn-whatsapp:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,162,68,0.3); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeInUp 1s ease 1.3s both;
+    }
+    .hero-scroll span {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; }
+    .section-dark { background: var(--obsidian); padding: 100px 5%; }
+    .section-rich { background: var(--rich-black); padding: 100px 5%; }
+    .section-ivory {
+      background: var(--ivory);
+      padding: 100px 5%;
+      color: var(--obsidian);
+    }
+    .section-ivory .eyebrow { color: var(--gold-dark); }
+    .section-ivory .gold-rule::before, .section-ivory .gold-rule::after {
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+    .section-ivory .gold-rule-icon { color: var(--gold-dark); }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+    .section-title .italic-accent {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .section-ivory .section-title .italic-accent { color: var(--gold-dark); }
+    .section-desc {
+      max-width: 560px; margin: 1.2rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .section-ivory .section-desc { color: #666; }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      position: relative;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .about-frame-inner {
+      background: var(--rich-black);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .about-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .about-frame-stat {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-frame-stat-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .about-corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .about-corner.tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+    .about-corner.tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+    .about-corner.bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+    .about-corner.br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+    .about-text h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: #aaa;
+      margin-bottom: 1rem;
+      line-height: 1.85;
+    }
+    .about-pillars {
+      display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .pillar {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pillar::before { content: '◆'; font-size: 0.5rem; }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--rich-black);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.06));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      transition: width 0.5s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); background: #181818; }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover::after { width: 100%; }
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); }
+    .service-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ivory);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .service-num {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.07);
+      line-height: 1;
+      transition: color 0.4s;
+    }
+    .service-card:hover .service-num { color: rgba(201,168,76,0.12); }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 3px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--rich-black);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-visual {
+      height: 100%;
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, #141414, #1a1a1a);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .gallery-visual.gallery-img {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 0;
+    }
+    .gallery-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(201,168,76,0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .gallery-item:hover .gallery-visual::before { opacity: 1; }
+    .gallery-item:hover .gallery-visual { transform: scale(1.02); }
+    .gallery-emoji {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 15px rgba(201,168,76,0.5));
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover .gallery-emoji { transform: scale(1.2) rotate(5deg); }
+    .gallery-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--ivory);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 50%);
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-tag {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
+    }
+    .gallery-border-frame {
+      position: absolute; inset: 8px;
+      border: 1px solid rgba(201,168,76,0);
+      transition: border-color 0.4s;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-border-frame { border-color: var(--border-gold); }
+
+    /* ─── WHY CHOOSE ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .why-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid transparent;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid var(--border-gold);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.4s;
+    }
+    .why-card:hover::before { opacity: 1; transform: scale(1); }
+    .why-card:hover { transform: translateY(-6px); }
+    .why-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 1.2rem;
+      transition: transform 0.4s;
+    }
+    .why-card:hover .why-icon { transform: scale(1.2); }
+    .why-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .why-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ─── TESTIMONIAL BANNER ─── */
+    .trust-bar {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      background-size: 200%;
+      animation: shineAnim 5s linear infinite;
+      padding: 2rem 5%;
+    }
+    @keyframes shineAnim {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .trust-bar-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+      max-width: 900px; margin: 0 auto;
+    }
+    .trust-item {
+      text-align: center;
+      color: var(--obsidian);
+    }
+    .trust-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .trust-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+    .trust-divider {
+      width: 1px; height: 40px;
+      background: rgba(8,8,8,0.25);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .contact-detail-text strong {
+      display: block;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .contact-detail-text span {
+      font-size: 1rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .contact-actions {
+      display: flex; flex-direction: column; gap: 1rem;
+      margin-top: 2rem;
+    }
+    .contact-actions a {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      text-decoration: none;
+    }
+    .map-container {
+      position: relative;
+    }
+    .map-frame {
+      position: relative;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+      filter: grayscale(0.3) invert(0.9) hue-rotate(180deg) brightness(0.85);
+    }
+    .map-label {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      background: var(--gold);
+      padding: 4px 16px;
+      white-space: nowrap;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border-gold);
+      padding: 3rem 5% 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      margin-bottom: 0.3rem;
+    }
+    .footer-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      list-style: none; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: #444;
+    }
+
+    /* ─── REVIEWS ─── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .review-card {
+      background: var(--rich-black);
+      border: 1px solid var(--border-gold);
+      padding: 2.2rem 2rem;
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .review-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(201,168,76,0.12); }
+    .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+    .review-text { font-size: 1rem; font-style: italic; color: #bbb; line-height: 1.8; margin-bottom: 1.5rem; }
+    .review-author {
+      display: flex; align-items: center; gap: 0.8rem;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 1rem;
+    }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700;
+      color: var(--obsidian); flex-shrink: 0;
+    }
+    .review-name { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 600; color: var(--ivory); }
+    .review-location { font-family: 'Lato', sans-serif; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-top: 2px; }
+    .review-quote { position: absolute; top: 1.2rem; right: 1.5rem; font-size: 3.5rem; line-height: 1; color: rgba(201,168,76,0.08); font-family: Georgia, serif; pointer-events: none; }
+
+    /* ─── FLOATING WHATSAPP ─── */
+    .float-wa {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 999;
+      width: 56px; height: 56px;
+      background: #25a244;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,162,68,0.45);
+      transition: all 0.3s;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,162,68,0.45); }
+      50% { box-shadow: 0 4px 30px rgba(37,162,68,0.7), 0 0 0 8px rgba(37,162,68,0.1); }
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    .float-wa svg { width: 28px; height: 28px; fill: white; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .trust-divider { display: none; }
+    }
+    @media (max-width: 600px) {
+      .section-dark, .section-rich, .section-ivory { padding: 70px 5%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary, .btn-whatsapp { width: 100%; text-align: center; justify-content: center; }
+      .map-frame iframe { height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919999999999?text=Hello%2C%20I%20am%20interested%20in%20your%20jewellery%20services." class="float-wa" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">
+    <img src="logo.png" alt="Krishnan Jewellery Works" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/+91 94862 69747" class="nav-cta" target="_blank">WhatsApp Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#why" onclick="toggleMenu()">Why Choose Us</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Est. in Kulasekharam</div>
+    <img src="logo.png" alt="Krishnan Jewellery Works" style="height:110px;width:auto;object-fit:contain;margin-bottom:1.5rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.4));animation:fadeInUp 1s ease 0.4s both;" />
+    <h1 class="hero-title">
+      Krishnan<br>
+      <span class="gold-word">Jewellery</span> Works
+    </h1>
+    <p class="hero-subtitle">Kulasekharam · Kanniyakumari</p>
+    <p class="hero-tagline">Traditional Craftsmanship With Years Of Experience — Every piece tells a story of dedication, heritage, and gold.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Contact Us</a>
+      <a href="https://wa.me/+91 94862 69747?text=Hello%2C%20I%20am%20interested%20in%20your%20jewellery." class="btn-whatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#gallery" class="btn-secondary">View Gallery</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <div class="trust-num">25+</div>
+      <div class="trust-label">Years Experience</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">1000+</div>
+      <div class="trust-label">Happy Customers</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">100%</div>
+      <div class="trust-label">Handmade Pieces</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">Pure</div>
+      <div class="trust-label">Gold Guaranteed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-rich">
+  <div class="section-header reveal">
+    <div class="eyebrow">Our Story</div>
+    <h2 class="section-title">The Art of <span class="italic-accent">Gold</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">Rooted in tradition, shaped by passion — a workshop where every creation carries the warmth of a craftsman's hands.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-corner tl"></div>
+      <div class="about-corner tr"></div>
+      <div class="about-corner bl"></div>
+      <div class="about-corner br"></div>
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <span class="about-icon">⚒️</span>
+          <div class="about-frame-stat">25+</div>
+          <div class="about-frame-stat-label">Years of Craftsmanship</div>
+          <div class="gold-rule" style="margin-top:1.5rem;"><span class="gold-rule-icon">✦</span></div>
+          <div style="margin-top:1rem;">
+            <div class="about-frame-stat" style="font-size:1.8rem;">Kulasekharam</div>
+            <div class="about-frame-stat-label">Kanniyakumari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <div class="eyebrow">Master Goldsmith</div>
+      <h3>A Legacy of Fine Goldsmithing</h3>
+      <p>Krishnan Jewellery Works was born out of a deep love for the ancient art of goldsmithing. Located in the heart of Kulasekharam, our workshop has been a trusted name in Kanniyakumari district for over two decades.</p>
+      <p>Every piece we create is the result of meticulous handwork — from sketching the initial design to the final polish. We blend traditional techniques passed down through generations with a refined eye for modern aesthetics.</p>
+      <p>Our commitment is simple: to give every customer a jewellery piece that is not just beautiful, but meaningful — crafted with honesty, purity, and care.</p>
+      <div class="about-pillars">
+        <div class="pillar">Traditional Craft</div>
+        <div class="pillar">Pure Gold</div>
+        <div class="pillar">Custom Designs</div>
+        <div class="pillar">Trusted Since Day One</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-dark">
+  <div class="section-header reveal">
+    <div class="eyebrow">What We Offer</div>
+    <h2 class="section-title">Our <span class="italic-accent">Services</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">From bespoke creations to cherished restorations — we bring every vision in gold to life.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-icon">💍</span>
+      <div class="service-name">Custom Gold Jewellery</div>
+      <p class="service-desc">Bring your vision and we'll craft it in gold. From rings to necklaces, every custom piece is made to your exact specifications with the finest quality gold.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-icon">🔧</span>
+      <div class="service-name">Jewellery Repair</div>
+      <p class="service-desc">Broken clasp, bent ring, loose stone — we restore your treasured pieces with the same care as if they were our own, returning them to their original glory.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-icon">✨</span>
+      <div class="service-name">Old Gold Redesign</div>
+      <p class="service-desc">Transform your old gold jewellery into something new and extraordinary. Give your heirlooms a fresh, contemporary design without losing their sentimental value.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-icon">🖐️</span>
+      <div class="service-name">Handmade Jewellery Orders</div>
+      <p class="service-desc">Each piece is hand-fabricated with precision and passion. Experience the difference of true handmade jewellery — no two pieces are ever exactly alike.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-icon">🌟</span>
+      <div class="service-name">Special & Bridal Designs</div>
+      <p class="service-desc">Wedding sets, temple jewellery, and special occasion pieces crafted to make your milestone moments truly unforgettable. Consult with us for exclusive bridal collections.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-rich">
+  <div class="section-header reveal">
+    <div class="eyebrow">Craftsmanship Gallery</div>
+    <h2 class="section-title">Our <span class="italic-accent">Creations</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">A glimpse into our world of handcrafted gold — each piece a testament to skill, tradition, and artistry.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('necklace.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Gold Necklaces</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('ring and bands.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Gold Rings</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('chain.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Chains</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('bangle.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Bangles</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('earing.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Earrings</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('bridal.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Bridal Sets</span></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:3rem;" class="reveal">
+    <a href="https://wa.me/919999999999?text=I%20would%20like%20to%20enquire%20about%20jewellery%20designs." class="btn-primary" target="_blank">Enquire About Custom Pieces</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section-ivory">
+  <div class="section-header reveal">
+    <div class="eyebrow">Our Promise</div>
+    <h2 class="section-title">Why Choose <span class="italic-accent">Us</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">We don't just make jewellery — we build trust, one handcrafted piece at a time.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🏆</span>
+      <div class="why-title">Experienced Craftsman</div>
+      <p class="why-desc">Over 25 years of dedicated goldsmithing expertise, ensuring every piece meets the highest standard of artisanship.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">⭐</span>
+      <div class="why-title">Uncompromising Quality</div>
+      <p class="why-desc">Only the finest quality gold is used. Every piece undergoes rigorous quality checks before it reaches your hands.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🎨</span>
+      <div class="why-title">Custom Designs</div>
+      <p class="why-desc">Your imagination, our craftsmanship. We bring any design to life, from traditional patterns to modern minimalist styles.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Trusted Service</div>
+      <p class="why-desc">Hundreds of satisfied families across Kulasekharam and Kanniyakumari place their trust in us for generations of jewellery needs.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Fair Pricing</div>
+      <p class="why-desc">Transparent, honest pricing with no hidden costs. We believe fine jewellery should be accessible to every family.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🛡️</span>
+      <div class="why-title">Heritage & Trust</div>
+      <p class="why-desc">Deep roots in our community and a reputation built on honesty, giving you complete peace of mind with every purchase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section-dark">
+  <div class="section-header reveal">
+    <div class="eyebrow">Happy Customers</div>
+    <h2 class="section-title">What Our <span class="italic-accent">Customers Say</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">Trusted by families across Kulasekharam for generations — here's what they say about us.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Got my daughter's wedding necklace made here. The craftsmanship is absolutely stunning — every detail was exactly as I imagined. The whole family was speechless when they saw it.</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div><div class="review-name">Remya R.</div><div class="review-location">Kulasekharam</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I brought my grandmother's old bangles for redesign. They transformed them into a beautiful modern set while keeping the sentimental feel. Truly amazing work and honest pricing.</p>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div><div class="review-name">Priya M.</div><div class="review-location">Kulasekharam</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best goldsmith in Kanniyakumari district without doubt. Repaired my ring that three other jewellers couldn't fix properly. Fast, clean work and very reasonable price.</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div><div class="review-name">Anbu K.</div><div class="review-location">Marthandam</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Ordered a custom temple jewellery set for our family function. The attention to detail and the purity of gold were outstanding. Our family has been coming here for over 15 years.</p>
+      <div class="review-author">
+        <div class="review-avatar">L</div>
+        <div><div class="review-name">Lakshmi D.</div><div class="review-location">Agastheeswaram</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Highly recommend for genuine handmade jewellery. Very transparent about gold purity and making charges. You can see the passion in every piece they craft.</p>
+      <div class="review-author">
+        <div class="review-avatar">V</div>
+        <div><div class="review-name">Vijayan N.</div><div class="review-location">Kulasekharam</div></div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Got matching earrings and a chain for my engagement. Everything was delivered on time and the quality exceeded my expectations. My fiancée absolutely loved it!</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div><div class="review-name">Rajan T.</div><div class="review-location">Nagercoil</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-dark">
+  <div class="section-header reveal">
+    <div class="eyebrow">Visit Us</div>
+    <h2 class="section-title">Get In <span class="italic-accent">Touch</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">We'd love to help you find or create the perfect piece of gold jewellery.</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal-left">
+      <h3>Krishnan Jewellery Works</h3>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">📍</span>
+        <div class="contact-detail-text">
+          <strong>Location</strong>
+          <span>Vandiperai, Near Market, Kulasekharam,<br>Kanniyakumari District,<br>Tamil Nadu, India</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">🕐</span>
+        <div class="contact-detail-text">
+          <strong>Working Hours</strong>
+          <span>Monday – Sunday: 10:00 AM – 8:00 PM</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">⚒️</span>
+        <div class="contact-detail-text">
+          <strong>Speciality</strong>
+          <span>Custom Gold Jewellery · Repairs<br>Old Gold Redesign · Bridal Jewellery</span>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/+91 94862 69747?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20jewellery." class="btn-whatsapp" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Enquiry
+        </a>
+        <a href="tel:+91 94862 69747" class="btn-secondary">📞 Call Us</a>
+      </div>
+    </div>
+    <div class="map-container reveal-right">
+      <div class="map-frame">
+        <div class="map-label">Find Us Here</div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15787.123456789!2d77.2830!3d8.2285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04078ef5e73f55%3A0xc08040e4d9a15cfe!2sKulasekaram%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Krishnan Jewellery Works Location - Kulasekharam"
+        ></iframe>
+      </div>
+      <div style="text-align:center; margin-top:1.5rem;">
+        <a href="https://maps.google.com/?q=Kulasekaram,Tamil+Nadu" class="btn-secondary" target="_blank" style="font-size:0.65rem;">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Krishnan Jewellery Works" style="height:70px;width:auto;object-fit:contain;margin-bottom:0.5rem;" />
+  </div>
+  <div class="footer-sub">Kulasekharam · Kanniyakumari</div>
+  <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Krishnan Jewellery Works. All rights reserved. · Traditional Gold Craftsmanship · Kanniyakumari</p>
+</footer>
+
+<script>
+  // ─── NAVBAR SCROLL ───
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── MOBILE MENU ───
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobile-menu');
+    const hamburger = document.getElementById('hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // ─── SCROLL REVEAL ───
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement.children).filter(c =>
+          c.classList.contains('reveal') || c.classList.contains('reveal-left') || c.classList.contains('reveal-right')
+        );
+        const idx = siblings.indexOf(el);
+        setTimeout(() => el.classList.add('visible'), idx * 100);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ─── GOLD PARTICLES ───
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  function resizeCanvas() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.size = Math.random() * 1.8 + 0.4;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = -(Math.random() * 0.4 + 0.1);
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.life = 0;
+      this.maxLife = Math.random() * 200 + 100;
+      this.goldVariant = Math.random();
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life++;
+      if (this.life > this.maxLife || this.y < -5) this.reset();
+    }
+    draw() {
+      const progress = this.life / this.maxLife;
+      const alpha = this.opacity * (progress < 0.2 ? progress / 0.2 : progress > 0.8 ? (1 - progress) / 0.2 : 1);
+      const r = this.goldVariant > 0.5 ? 201 : 224;
+      const g = this.goldVariant > 0.5 ? 168 : 192;
+      const b = this.goldVariant > 0.5 ? 76 : 106;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) {
+    const p = new Particle();
+    p.life = Math.random() * p.maxLife;
+    particles.push(p);
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ─── COUNTER ANIMATION ───
+  const counters = document.querySelectorAll('.trust-num');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        const num = parseInt(text.replace(/\D/g, ''));
+        if (isNaN(num)) return;
+        const suffix = text.replace(/[0-9]/g, '');
+        let start = 0;
+        const step = Math.ceil(num / 50);
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= num) { el.textContent = num + suffix; clearInterval(timer); }
+          else { el.textContent = start + suffix; }
+        }, 30);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // ─── SMOOTH NAV SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishnan Jewellery Works – Traditional Gold Craftsmanship</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian: #080808;
+      --deep-black: #0F0F0F;
+      --rich-black: #141414;
+      --gold: #C9A84C;
+      --gold-light: #E2C06A;
+      --gold-dark: #9A7830;
+      --gold-shine: #F0D080;
+      --ivory: #F5F0E8;
+      --ivory-dark: #EDE6D6;
+      --white: #FFFFFF;
+      --text-muted: #888880;
+      --border-gold: rgba(201, 168, 76, 0.35);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--obsidian); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      height: 60px;
+      background: rgba(8,8,8,0.98);
+    }
+    .nav-logo {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    .nav-logo img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      transition: height 0.4s ease;
+    }
+    nav.scrolled .nav-logo img {
+      height: 38px;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 9px 22px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--obsidian); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(8,8,8,0.98);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 1.5rem 5%;
+      flex-direction: column;
+      gap: 1.2rem;
+      z-index: 999;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-gold);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─── GOLD DIVIDER ─── */
+    .gold-rule {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 1.5rem auto;
+      max-width: 280px;
+    }
+    .gold-rule::before, .gold-rule::after {
+      content: ''; flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .gold-rule-icon {
+      color: var(--gold); font-size: 1rem;
+      letter-spacing: 0.3em;
+    }
+
+    /* ─── SECTION TAGS ─── */
+    .eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 20% 70%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        linear-gradient(160deg, #0A0A0A 0%, #141010 50%, #0A0A0A 100%);
+    }
+    .hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px),
+        repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 60px);
+    }
+    #particles-canvas {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 120px 5% 80px;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 7px 18px;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+    .hero-badge::before, .hero-badge::after {
+      content: '✦'; font-size: 0.5rem;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      margin-bottom: 0.3rem;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+    .hero-title .gold-word {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.65s both;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--ivory-dark);
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+    .hero-buttons {
+      display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 1s ease 1s both;
+    }
+    .btn-primary {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-shine), var(--gold));
+      background-size: 200% 200%;
+      color: var(--obsidian);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.35); }
+    .btn-secondary {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.35s;
+    }
+    .btn-secondary:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #1a6e3a, #25a244, #1a6e3a);
+      background-size: 200%;
+      color: white;
+      border: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-weight: 700;
+      transition: all 0.4s;
+    }
+    .btn-whatsapp:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,162,68,0.3); }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeInUp 1s ease 1.3s both;
+    }
+    .hero-scroll span {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { position: relative; }
+    .section-dark { background: var(--obsidian); padding: 100px 5%; }
+    .section-rich { background: var(--rich-black); padding: 100px 5%; }
+    .section-ivory {
+      background: var(--ivory);
+      padding: 100px 5%;
+      color: var(--obsidian);
+    }
+    .section-ivory .eyebrow { color: var(--gold-dark); }
+    .section-ivory .gold-rule::before, .section-ivory .gold-rule::after {
+      background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+    }
+    .section-ivory .gold-rule-icon { color: var(--gold-dark); }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+    .section-title .italic-accent {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+    }
+    .section-ivory .section-title .italic-accent { color: var(--gold-dark); }
+    .section-desc {
+      max-width: 560px; margin: 1.2rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .section-ivory .section-desc { color: #666; }
+
+    /* ─── ABOUT ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      position: relative;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .about-frame-inner {
+      background: var(--rich-black);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .about-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.4));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .about-frame-stat {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-frame-stat-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .about-corner {
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .about-corner.tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+    .about-corner.tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+    .about-corner.bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+    .about-corner.br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+    .about-text h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      color: #aaa;
+      margin-bottom: 1rem;
+      line-height: 1.85;
+    }
+    .about-pillars {
+      display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .pillar {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .pillar::before { content: '◆'; font-size: 0.5rem; }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--rich-black);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(201,168,76,0.06));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--gold-light));
+      transition: width 0.5s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); background: #181818; }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover::after { width: 100%; }
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); }
+    .service-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ivory);
+      margin-bottom: 0.8rem;
+    }
+    .service-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .service-num {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.07);
+      line-height: 1;
+      transition: color 0.4s;
+    }
+    .service-card:hover .service-num { color: rgba(201,168,76,0.12); }
+
+    /* ─── GALLERY ─── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 3px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--rich-black);
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-visual {
+      height: 100%;
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, #141414, #1a1a1a);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .gallery-visual.gallery-img {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      padding: 0;
+    }
+    .gallery-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at center, rgba(201,168,76,0.08), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .gallery-item:hover .gallery-visual::before { opacity: 1; }
+    .gallery-item:hover .gallery-visual { transform: scale(1.02); }
+    .gallery-emoji {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 0 15px rgba(201,168,76,0.5));
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover .gallery-emoji { transform: scale(1.2) rotate(5deg); }
+    .gallery-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--ivory);
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 50%);
+      display: flex; align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-tag {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
+    }
+    .gallery-border-frame {
+      position: absolute; inset: 8px;
+      border: 1px solid rgba(201,168,76,0);
+      transition: border-color 0.4s;
+      pointer-events: none;
+    }
+    .gallery-item:hover .gallery-border-frame { border-color: var(--border-gold); }
+
+    /* ─── WHY CHOOSE ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .why-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border: 1px solid transparent;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid var(--border-gold);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.4s;
+    }
+    .why-card:hover::before { opacity: 1; transform: scale(1); }
+    .why-card:hover { transform: translateY(-6px); }
+    .why-icon {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 1.2rem;
+      transition: transform 0.4s;
+    }
+    .why-card:hover .why-icon { transform: scale(1.2); }
+    .why-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .why-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    /* ─── TESTIMONIAL BANNER ─── */
+    .trust-bar {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      background-size: 200%;
+      animation: shineAnim 5s linear infinite;
+      padding: 2rem 5%;
+    }
+    @keyframes shineAnim {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .trust-bar-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+      max-width: 900px; margin: 0 auto;
+    }
+    .trust-item {
+      text-align: center;
+      color: var(--obsidian);
+    }
+    .trust-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .trust-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.8;
+    }
+    .trust-divider {
+      width: 1px; height: 40px;
+      background: rgba(8,8,8,0.25);
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .contact-detail-text strong {
+      display: block;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .contact-detail-text span {
+      font-size: 1rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .contact-actions {
+      display: flex; flex-direction: column; gap: 1rem;
+      margin-top: 2rem;
+    }
+    .contact-actions a {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      text-decoration: none;
+    }
+    .map-container {
+      position: relative;
+    }
+    .map-frame {
+      position: relative;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .map-frame iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+      filter: grayscale(0.3) invert(0.9) hue-rotate(180deg) brightness(0.85);
+    }
+    .map-label {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      background: var(--gold);
+      padding: 4px 16px;
+      white-space: nowrap;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border-gold);
+      padding: 3rem 5% 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      margin-bottom: 0.3rem;
+    }
+    .footer-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      list-style: none; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: #444;
+    }
+
+    /* ─── FLOATING WHATSAPP ─── */
+    .float-wa {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 999;
+      width: 56px; height: 56px;
+      background: #25a244;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,162,68,0.45);
+      transition: all 0.3s;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,162,68,0.45); }
+      50% { box-shadow: 0 4px 30px rgba(37,162,68,0.7), 0 0 0 8px rgba(37,162,68,0.1); }
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    .float-wa svg { width: 28px; height: 28px; fill: white; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .trust-divider { display: none; }
+    }
+    @media (max-width: 600px) {
+      .section-dark, .section-rich, .section-ivory { padding: 70px 5%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary, .btn-whatsapp { width: 100%; text-align: center; justify-content: center; }
+      .map-frame iframe { height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919999999999?text=Hello%2C%20I%20am%20interested%20in%20your%20jewellery%20services." class="float-wa" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">
+    <img src="logo.png" alt="Krishnan Jewellery Works" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/+91 94862 69747" class="nav-cta" target="_blank">WhatsApp Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#why" onclick="toggleMenu()">Why Choose Us</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">Est. in Kulasekharam</div>
+    <img src="logo.png" alt="Krishnan Jewellery Works" style="height:110px;width:auto;object-fit:contain;margin-bottom:1.5rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.4));animation:fadeInUp 1s ease 0.4s both;" />
+    <h1 class="hero-title">
+      Krishnan<br>
+      <span class="gold-word">Jewellery</span> Works
+    </h1>
+    <p class="hero-subtitle">Padanilam · Kulasekharam · Kanniyakumari</p>
+    <p class="hero-tagline">Traditional Craftsmanship With Years Of Experience — Every piece tells a story of dedication, heritage, and gold.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Contact Us</a>
+      <a href="https://wa.me/+91 94862 69747?text=Hello%2C%20I%20am%20interested%20in%20your%20jewellery." class="btn-whatsapp" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#gallery" class="btn-secondary">View Gallery</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item">
+      <div class="trust-num">25+</div>
+      <div class="trust-label">Years Experience</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">1000+</div>
+      <div class="trust-label">Happy Customers</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">100%</div>
+      <div class="trust-label">Handmade Pieces</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <div class="trust-num">Pure</div>
+      <div class="trust-label">Gold Guaranteed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section-rich">
+  <div class="section-header reveal">
+    <div class="eyebrow">Our Story</div>
+    <h2 class="section-title">The Art of <span class="italic-accent">Gold</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">Rooted in tradition, shaped by passion — a workshop where every creation carries the warmth of a craftsman's hands.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal-left">
+      <div class="about-corner tl"></div>
+      <div class="about-corner tr"></div>
+      <div class="about-corner bl"></div>
+      <div class="about-corner br"></div>
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <span class="about-icon">⚒️</span>
+          <div class="about-frame-stat">25+</div>
+          <div class="about-frame-stat-label">Years of Craftsmanship</div>
+          <div class="gold-rule" style="margin-top:1.5rem;"><span class="gold-rule-icon">✦</span></div>
+          <div style="margin-top:1rem;">
+            <div class="about-frame-stat" style="font-size:1.8rem;">Padanilam</div>
+            <div class="about-frame-stat-label">Kulasekharam, Kanniyakumari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal-right">
+      <div class="eyebrow">Master Goldsmith</div>
+      <h3>A Legacy of Fine Goldsmithing</h3>
+      <p>Krishnan Jewellery Works was born out of a deep love for the ancient art of goldsmithing. Located in the heart of Padanilam, Kulasekharam, our workshop has been a trusted name in Kanniyakumari district for over two decades.</p>
+      <p>Every piece we create is the result of meticulous handwork — from sketching the initial design to the final polish. We blend traditional techniques passed down through generations with a refined eye for modern aesthetics.</p>
+      <p>Our commitment is simple: to give every customer a jewellery piece that is not just beautiful, but meaningful — crafted with honesty, purity, and care.</p>
+      <div class="about-pillars">
+        <div class="pillar">Traditional Craft</div>
+        <div class="pillar">Pure Gold</div>
+        <div class="pillar">Custom Designs</div>
+        <div class="pillar">Trusted Since Day One</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-dark">
+  <div class="section-header reveal">
+    <div class="eyebrow">What We Offer</div>
+    <h2 class="section-title">Our <span class="italic-accent">Services</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">From bespoke creations to cherished restorations — we bring every vision in gold to life.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-icon">💍</span>
+      <div class="service-name">Custom Gold Jewellery</div>
+      <p class="service-desc">Bring your vision and we'll craft it in gold. From rings to necklaces, every custom piece is made to your exact specifications with the finest quality gold.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-icon">🔧</span>
+      <div class="service-name">Jewellery Repair</div>
+      <p class="service-desc">Broken clasp, bent ring, loose stone — we restore your treasured pieces with the same care as if they were our own, returning them to their original glory.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-icon">✨</span>
+      <div class="service-name">Old Gold Redesign</div>
+      <p class="service-desc">Transform your old gold jewellery into something new and extraordinary. Give your heirlooms a fresh, contemporary design without losing their sentimental value.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-icon">🖐️</span>
+      <div class="service-name">Handmade Jewellery Orders</div>
+      <p class="service-desc">Each piece is hand-fabricated with precision and passion. Experience the difference of true handmade jewellery — no two pieces are ever exactly alike.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-icon">🌟</span>
+      <div class="service-name">Special & Bridal Designs</div>
+      <p class="service-desc">Wedding sets, temple jewellery, and special occasion pieces crafted to make your milestone moments truly unforgettable. Consult with us for exclusive bridal collections.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-rich">
+  <div class="section-header reveal">
+    <div class="eyebrow">Craftsmanship Gallery</div>
+    <h2 class="section-title">Our <span class="italic-accent">Creations</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">A glimpse into our world of handcrafted gold — each piece a testament to skill, tradition, and artistry.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('necklace.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Gold Necklaces</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('ring and bands.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Gold Rings</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('chain.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Chains</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('bangle.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Bangles</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('earing.jpg');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Earrings</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual gallery-img" style="background-image:url('bridal.webp');">
+        <div class="gallery-border-frame"></div>
+      </div>
+      <div class="gallery-overlay"><span class="gallery-tag">Bridal Sets</span></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:3rem;" class="reveal">
+    <a href="https://wa.me/919999999999?text=I%20would%20like%20to%20enquire%20about%20jewellery%20designs." class="btn-primary" target="_blank">Enquire About Custom Pieces</a>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section-ivory">
+  <div class="section-header reveal">
+    <div class="eyebrow">Our Promise</div>
+    <h2 class="section-title">Why Choose <span class="italic-accent">Us</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">We don't just make jewellery — we build trust, one handcrafted piece at a time.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <span class="why-icon">🏆</span>
+      <div class="why-title">Experienced Craftsman</div>
+      <p class="why-desc">Over 25 years of dedicated goldsmithing expertise, ensuring every piece meets the highest standard of artisanship.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">⭐</span>
+      <div class="why-title">Uncompromising Quality</div>
+      <p class="why-desc">Only the finest quality gold is used. Every piece undergoes rigorous quality checks before it reaches your hands.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🎨</span>
+      <div class="why-title">Custom Designs</div>
+      <p class="why-desc">Your imagination, our craftsmanship. We bring any design to life, from traditional patterns to modern minimalist styles.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🤝</span>
+      <div class="why-title">Trusted Service</div>
+      <p class="why-desc">Hundreds of satisfied families across Kulasekharam and Kanniyakumari place their trust in us for generations of jewellery needs.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">💰</span>
+      <div class="why-title">Fair Pricing</div>
+      <p class="why-desc">Transparent, honest pricing with no hidden costs. We believe fine jewellery should be accessible to every family.</p>
+    </div>
+    <div class="why-card reveal">
+      <span class="why-icon">🛡️</span>
+      <div class="why-title">Heritage & Trust</div>
+      <p class="why-desc">Deep roots in our community and a reputation built on honesty, giving you complete peace of mind with every purchase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-dark">
+  <div class="section-header reveal">
+    <div class="eyebrow">Visit Us</div>
+    <h2 class="section-title">Get In <span class="italic-accent">Touch</span></h2>
+    <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+    <p class="section-desc">We'd love to help you find or create the perfect piece of gold jewellery.</p>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info reveal-left">
+      <h3>Krishnan Jewellery Works</h3>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">📍</span>
+        <div class="contact-detail-text">
+          <strong>Location</strong>
+          <span>Padanilam, Kulasekharam,<br>Kanniyakumari District,<br>Tamil Nadu, India</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">🕐</span>
+        <div class="contact-detail-text">
+          <strong>Working Hours</strong>
+          <span>Monday – Saturday: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 2:00 PM</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-detail-icon">⚒️</span>
+        <div class="contact-detail-text">
+          <strong>Speciality</strong>
+          <span>Custom Gold Jewellery · Repairs<br>Old Gold Redesign · Bridal Jewellery</span>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/+91 94862 69747?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20jewellery." class="btn-whatsapp" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Enquiry
+        </a>
+        <a href="tel:+91 94862 69747" class="btn-secondary">📞 Call Us</a>
+      </div>
+    </div>
+    <div class="map-container reveal-right">
+      <div class="map-frame">
+        <div class="map-label">Find Us Here</div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15787.123456789!2d77.2830!3d8.2285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b04078ef5e73f55%3A0xc08040e4d9a15cfe!2sKulasekaram%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Krishnan Jewellery Works Location - Padanilam, Kulasekharam"
+        ></iframe>
+      </div>
+      <div style="text-align:center; margin-top:1.5rem;">
+        <a href="https://maps.google.com/?q=Kulasekaram,Tamil+Nadu" class="btn-secondary" target="_blank" style="font-size:0.65rem;">Open in Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Krishnan Jewellery Works" style="height:70px;width:auto;object-fit:contain;margin-bottom:0.5rem;" />
+  </div>
+  <div class="footer-sub">Padanilam · Kulasekharam · Kanniyakumari</div>
+  <div class="gold-rule"><span class="gold-rule-icon">✦</span></div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Krishnan Jewellery Works. All rights reserved. · Traditional Gold Craftsmanship · Kanniyakumari</p>
+</footer>
+
+<script>
+  // ─── NAVBAR SCROLL ───
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── MOBILE MENU ───
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobile-menu');
+    const hamburger = document.getElementById('hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // ─── SCROLL REVEAL ───
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement.children).filter(c =>
+          c.classList.contains('reveal') || c.classList.contains('reveal-left') || c.classList.contains('reveal-right')
+        );
+        const idx = siblings.indexOf(el);
+        setTimeout(() => el.classList.add('visible'), idx * 100);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ─── GOLD PARTICLES ───
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  function resizeCanvas() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.size = Math.random() * 1.8 + 0.4;
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.speedY = -(Math.random() * 0.4 + 0.1);
+      this.opacity = Math.random() * 0.5 + 0.1;
+      this.life = 0;
+      this.maxLife = Math.random() * 200 + 100;
+      this.goldVariant = Math.random();
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life++;
+      if (this.life > this.maxLife || this.y < -5) this.reset();
+    }
+    draw() {
+      const progress = this.life / this.maxLife;
+      const alpha = this.opacity * (progress < 0.2 ? progress / 0.2 : progress > 0.8 ? (1 - progress) / 0.2 : 1);
+      const r = this.goldVariant > 0.5 ? 201 : 224;
+      const g = this.goldVariant > 0.5 ? 168 : 192;
+      const b = this.goldVariant > 0.5 ? 76 : 106;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) {
+    const p = new Particle();
+    p.life = Math.random() * p.maxLife;
+    particles.push(p);
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ─── COUNTER ANIMATION ───
+  const counters = document.querySelectorAll('.trust-num');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        const num = parseInt(text.replace(/\D/g, ''));
+        if (isNaN(num)) return;
+        const suffix = text.replace(/[0-9]/g, '');
+        let start = 0;
+        const step = Math.ceil(num / 50);
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= num) { el.textContent = num + suffix; clearInterval(timer); }
+          else { el.textContent = start + suffix; }
+        }, 30);
+        counterObs.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // ─── SMOOTH NAV SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+>>>>>>> 2ba37ddd74a494407b4eb78100b6345c5d36190d
+</html>
